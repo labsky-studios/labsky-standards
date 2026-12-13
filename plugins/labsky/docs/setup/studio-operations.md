@@ -62,7 +62,7 @@ Everything in the truth layer and every claude.ai skill or project is reachable 
 Every session logs its own work when it finishes a task (a deliverable, a requested change, a review), in the same turn. Nobody updates the log by hand.
 
 - **Where**: the Labsky ops CMS, an internal Payload 3 on Cloudflare (same stack as client projects), collections `registro` and `gastos`. Sessions write through its API with a write-only key; people review and correct entries in its admin panel. Code work links to its PR instead of repeating it.
-- **Entry fields**: `fecha`, `proyecto` (id from `labsky/proyectos.json`), `fase`, `categoria`, `descripcion`, `horas`, `facturable`, `origen` (`Claude`, or the person), `entregable` (link), `sesion` (link).
+- **Entry fields**: `fecha`, `proyecto` (project id in the CMS), `fase`, `categoria`, `descripcion`, `horas`, `facturable`, `origen` (`Claude`, or the person), `entregable` (link), `sesion` (link).
 - **Hours** are equivalent professional hours: what the task would take Labsky, not the agent's wall-clock time. Round to 0.25 h. Entries with `origen: Claude` are reviewed before billing.
 - **Not billable** (`facturable: false`): Labsky's own tooling and fixes to its own mistakes.
 - **Projects, phases, categories, rates and estimates** are CMS collections; a new project is added there before its first entry.
