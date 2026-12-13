@@ -68,6 +68,7 @@ Before introducing a pattern not seen elsewhere in the codebase, check `{{DOCS}}
 | `{{DOCS}}/setup/context-and-tokens.md` | Keeping sessions small: code map, TypeScript LSP, path-scoped rules, read denylist, CodeGraph pilot |
 | `{{DOCS}}/setup/repo-structure.md` | One repo per product: fullstack vs site + `cms/` vs workspace, modules that touch backend and frontend, deploy order |
 | `{{DOCS}}/setup/project-memory.md` | Where business, brand and product knowledge lives (labsky-vault), how sessions load it, recording decisions |
+| `{{DOCS}}/setup/studio-operations.md` | Where knowledge and work belong (repos, vault, Claude projects), devices, and logging work and expenses (Proposed) |
 | `{{DOCS}}/setup/workflow.md` | How work flows: plan → ship → CI → merge bot → promotion → deploy, and what humans approve |
 | `{{DOCS}}/setup/git-hooks.md` | pnpm setup, Husky, lint-staged, commitlint |
 | `{{DOCS}}/setup/github-and-ci.md` | Branching strategy, PR template, CI workflow, repository settings |
