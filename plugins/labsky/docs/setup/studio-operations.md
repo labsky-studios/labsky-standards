@@ -2,7 +2,7 @@
 
 > Reference doc. Read when deciding where a piece of knowledge or work belongs (standard, vault, repo, Claude project), when setting up a new client or project, or when logging work and expenses.
 
-**Status: Proposed.** Practiced since 2026-12-13 in the Entre Bosques project (MINH); the work log still lives in that project's files until `labsky-vault/labsky/registro/` exists.
+**Status: Proposed.** Practiced since 2026-12-13 in the Entre Bosques project (MINH); the work log lives in that project's files until the Labsky ops CMS exists.
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | **Truth** | GitHub repositories | Everything another session, device or person needs lives here |
 | **Work** | Claude projects and sessions (web, desktop, mobile, CI) | Workspaces. Never the only copy of a fact, a decision or a record |
-| **Record** | The work log in the vault | Every session logs its own work when it finishes a task |
+| **Record** | The work log in the Labsky ops CMS (Payload) | Every session logs its own work when it finishes a task |
 
 A Claude project's memory and files are isolated: another project, a code session or CI never sees them. What matters beyond one conversation goes to the truth layer in the same turn.
 
@@ -25,7 +25,8 @@ A Claude project's memory and files are isolated: another project, a code sessio
 | How Labsky writes code, reviews, ships, operates | `labsky-standards` (this repo) |
 | A client's brand, voice, content sources, business decisions | `labsky-vault/clients/<client>/` |
 | A project's product, audience, copy rules, business decisions | `labsky-vault/clients/<client>/projects/<project>/` |
-| The studio itself: philosophy, rates, client list, work log, expenses | `labsky-vault/labsky/` |
+| The studio itself: philosophy, way of working | `labsky-vault/labsky/` |
+| Operational data: work log, expenses, rates, projects and estimates | The Labsky ops CMS (Payload), not a repo |
 | A project's stack, commands, technical decisions | The project's repo (`CLAUDE.md`, `docs/decisions/`) |
 | Work in progress: conversations, drafts, plans under review | Claude projects |
 | A person's own preferences | Their claude.ai account (skills, memory); never project facts |
@@ -60,10 +61,10 @@ Everything in the truth layer and every claude.ai skill or project is reachable 
 
 Every session logs its own work when it finishes a task (a deliverable, a requested change, a review), in the same turn. Nobody updates the log by hand.
 
-- **Where**: `labsky-vault/labsky/registro/AAAA/MM/`, **one file per entry** (`AAAA-MM-DD-<project>-<id>.json`), so concurrent sessions never conflict. Expenses in `labsky-vault/labsky/gastos/` the same way.
+- **Where**: the Labsky ops CMS, an internal Payload 3 on Cloudflare (same stack as client projects), collections `registro` and `gastos`. Sessions write through its API with a write-only key; people review and correct entries in its admin panel. Code work links to its PR instead of repeating it.
 - **Entry fields**: `fecha`, `proyecto` (id from `labsky/proyectos.json`), `fase`, `categoria`, `descripcion`, `horas`, `facturable`, `origen` (`Claude`, or the person), `entregable` (link), `sesion` (link).
 - **Hours** are equivalent professional hours: what the task would take Labsky, not the agent's wall-clock time. Round to 0.25 h. Entries with `origen: Claude` are reviewed before billing.
 - **Not billable** (`facturable: false`): Labsky's own tooling and fixes to its own mistakes.
-- **Projects, phases, categories and rates** live in `labsky/proyectos.json`; a new project is added there before its first entry. Each project's estimate per phase lives there too.
-- **Report**: a script in the vault builds the spreadsheet (summary per project, estimated vs. actual hours, amount, expenses) from the entries. The spreadsheet is generated, never edited.
+- **Projects, phases, categories, rates and estimates** are CMS collections; a new project is added there before its first entry.
+- **Report**: the panel shows estimated vs. actual hours and amounts per project live; an export per project and date range produces the spreadsheet for billing. The spreadsheet is generated, never edited.
 - At each phase's close, compare actual against estimated hours and report the deviation to the client with the phase approval.
